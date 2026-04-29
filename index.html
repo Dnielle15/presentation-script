@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation Script — Proposal Defense</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Lora:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #faf8f4;
+  --paper: #ffffff;
+  --ink: #1a1208;
+  --ink2: #3d3320;
+  --muted: #8a7d65;
+  --accent: #c4762a;
+  --accent2: #2a6ec4;
+  --gold: #c4922a;
+  --green: #2a8f5a;
+  --red: #c4362a;
+  --border: #e8e0d0;
+  --highlight: #fff8e6;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: var(--ink);
+  padding: 0 40px;
+  height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+}
+.logo {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; color: #fff;
+  display: flex; align-items: center; gap: 10px;
+}
+.logo-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--accent);
+}
+.timer-wrap {
+  display: flex; align-items: center; gap: 14px;
+}
+#timer {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px; color: #fff; letter-spacing: .05em;
+  min-width: 70px; text-align: right;
+}
+.timer-btn {
+  padding: 6px 14px; border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.2);
+  background: transparent; color: #fff;
+  font-size: 11px; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.timer-btn:hover { background: rgba(255,255,255,0.1); }
+.timer-btn.stop { border-color: rgba(196,54,42,0.6); color: #ff8c84; }
+
+/* ── HERO ── */
+.hero {
+  max-width: 860px; margin: 0 auto;
+  padding: 56px 32px 40px;
+  text-align: center;
+}
+.hero-tag {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--accent); border: 1px solid var(--accent);
+  padding: 4px 14px; border-radius: 99px; margin-bottom: 16px;
+  background: rgba(196,118,42,.06);
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 4vw, 38px);
+  font-weight: 800; color: var(--ink); line-height: 1.2;
+  margin-bottom: 10px;
+}
+.hero p {
+  font-size: 14px; color: var(--muted); line-height: 1.7;
+  max-width: 560px; margin: 0 auto 28px;
+}
+.hero-meta {
+  display: flex; justify-content: center; gap: 28px; flex-wrap: wrap;
+  font-size: 12px; color: var(--muted);
+}
+.hero-meta span strong { color: var(--ink2); }
+
+/* ── SLIDE NAV ── */
+.slide-nav {
+  max-width: 920px; margin: 0 auto;
+  padding: 0 28px 12px;
+  display: flex; gap: 6px; flex-wrap: wrap;
+}
+.snav-btn {
+  padding: 6px 12px; border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--paper); color: var(--muted);
+  font-size: 11px; font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.snav-btn:hover { border-color: var(--accent); color: var(--ink); }
+.snav-btn.active {
+  background: var(--accent); border-color: var(--accent);
+  color: #fff; font-weight: 500;
+}
+
+/* ── MAIN ── */
+.main {
+  max-width: 920px; margin: 0 auto;
+  padding: 0 28px 80px;
+}
+
+/* ── SLIDE CARD ── */
+.slide-block { display: none; }
+.slide-block.active { display: block; }
+
+.slide-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.slide-header {
+  padding: 18px 24px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 16px;
+}
+.slide-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  color: var(--accent); letter-spacing: .1em;
+  background: rgba(196,118,42,.08);
+  padding: 4px 10px; border-radius: 5px;
+  white-space: nowrap; margin-top: 2px;
+}
+.slide-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px; font-weight: 700; color: var(--ink);
+  line-height: 1.3;
+}
+.slide-dur {
+  font-size: 11px; color: var(--muted); margin-top: 4px;
+}
+
+/* ── SCRIPT BODY ── */
+.script-body { padding: 22px 24px 24px; }
+
+.script-para {
+  font-family: 'Lora', serif;
+  font-size: 15px; line-height: 1.85;
+  color: var(--ink2);
+  margin-bottom: 16px;
+}
+.script-para:last-child { margin-bottom: 0; }
+
+/* Emphasis types */
+.say { color: var(--ink); font-weight: 500; }
+.pause {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-style: normal;
+  color: var(--accent); border: 1px solid rgba(196,118,42,.3);
+  padding: 1px 7px; border-radius: 4px;
+  margin: 0 3px; vertical-align: middle;
+  background: rgba(196,118,42,.06);
+}
+.point {
+  color: var(--accent2); font-weight: 500;
+}
+.action {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-style: normal;
+  color: var(--green); border: 1px solid rgba(42,143,90,.3);
+  padding: 1px 7px; border-radius: 4px;
+  margin: 0 3px; vertical-align: middle;
+  background: rgba(42,143,90,.06);
+}
+.warn {
+  display: inline-block;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 10px; font-style: normal;
+  color: var(--red); border: 1px solid rgba(196,54,42,.3);
+  padding: 1px 7px; border-radius: 4px;
+  margin: 0 3px; vertical-align: middle;
+  background: rgba(196,54,42,.06);
+}
+
+/* ── TIPS ── */
+.tip-box {
+  margin-top: 16px;
+  background: var(--highlight);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 16px;
+  font-size: 12.5px; line-height: 1.65;
+  color: var(--ink2);
+}
+.tip-box strong { color: var(--gold); }
+
+/* ── TRANSITION NOTE ── */
+.transition-note {
+  text-align: center; padding: 12px 0;
+  font-size: 12px; color: var(--muted);
+  font-style: italic;
+  display: flex; align-items: center; gap: 8px; justify-content: center;
+}
+.transition-note::before,
+.transition-note::after {
+  content: ''; flex: 1; height: 1px; background: var(--border);
+}
+
+/* ── NAV ── */
+.block-nav {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 16px 0 0; margin-top: 8px;
+  border-top: 1px solid var(--border);
+}
+.bnav-btn {
+  padding: 9px 18px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--paper);
+  color: var(--ink); font-size: 12px;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer; transition: all .2s;
+}
+.bnav-btn:hover { border-color: var(--accent); }
+.bnav-btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.bnav-btn.primary:hover { background: #b36a24; }
+.bnav-btn:disabled { opacity: .35; cursor: not-allowed; }
+
+/* ── LEGEND ── */
+.legend {
+  max-width: 920px; margin: 0 auto 20px;
+  padding: 0 28px;
+  display: flex; gap: 18px; flex-wrap: wrap; align-items: center;
+  font-size: 11px; color: var(--muted);
+}
+.legend-item { display: flex; align-items: center; gap: 5px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Presentation Script — Proposal Defense
+  </div>
+  <div class="timer-wrap">
+    <div id="timer">00:00</div>
+    <button class="timer-btn" id="startBtn" onclick="startTimer()">▶ Start</button>
+    <button class="timer-btn stop" id="stopBtn" onclick="stopTimer()" style="display:none">■ Stop</button>
+    <button class="timer-btn" onclick="resetTimer()">↺ Reset</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="hero-tag">Web-Based Scholarship System · Sta. Praxedes</div>
+  <h1>Presentation Script</h1>
+  <p>Read naturally — not word-for-word. Use this as your guide. The annotations tell you when to pause, point, or move to the next slide.</p>
+  <div class="hero-meta">
+    <span><strong>17 Slides</strong> · ~18–22 minutes</span>
+    <span><strong>Target:</strong> Panel / Dosen Penguji</span>
+    <span><strong>Language:</strong> English</span>
+  </div>
+</div>
+
+<div class="legend">
+  <strong>Legend:</strong>
+  <div class="legend-item"><span class="pause">PAUSE</span> Take a breath, let it sink in</div>
+  <div class="legend-item"><span class="action">ACTION</span> Do something on screen</div>
+  <div class="legend-item"><span class="warn">⚠ NOTE</span> Panel might react here</div>
+  <div class="legend-item"><span class="point" style="font-size:12px">Blue text</span> = key phrase to emphasize</div>
+</div>
+
+<div class="slide-nav" id="snav"></div>
+<div class="main" id="main"></div>
+
+<script>
+const SLIDES = [
+  {
+    num: "Slide 1",
+    title: "Title Slide",
+    dur: "~1 minute",
+    script: [
+      `Good morning, <span class="say">Ma'am / Sir.</span> <span class="pause">PAUSE</span> We are the proponents of our capstone project entitled — <span class="action">ACTION: gesture toward screen</span> — <span class="point">"Web-Based Scholarship Application and Requirements Management System for the Municipality of Sta. Praxedes."</span>`,
+      `I am <span class="say">[Name]</span>, and my groupmates are <span class="say">[Name]</span> and <span class="say">[Name]</span>. We are third-year students of Bachelor of Science in Information Technology under the College of Information and Computing Sciences, Cagayan State University.`,
+      `With your permission, we would like to present our capstone proposal. <span class="pause">PAUSE</span> Thank you.`
+    ],
+    tip: "Stand up straight. Make eye contact with each panel member as you say their name or title. Speak slowly — first impressions matter. Don't rush."
+  },
+  {
+    num: "Slide 2",
+    title: "Introduction — Global & National",
+    dur: "~1.5 minutes",
+    script: [
+      `Allow us to begin with the context of our study. <span class="action">ACTION: click to Slide 2</span>`,
+      `Globally and nationally, <span class="point">Local Government Units in the Philippines are increasingly adopting digital solutions</span> to improve public service delivery. According to Olipas et al. (2019), web-based systems in local governance contribute to improved transparency, accountability, and efficiency.`,
+      `Scholarship programs are among the most critical services an LGU can offer — they directly support students who cannot afford higher education. However, as literature tells us, <span class="point">traditional scholarship management systems often lack efficiency due to fragmented, manual processes</span> — resulting in poor data accuracy and administrative delays. <span class="pause">PAUSE</span>`,
+      `This is the reality we observed firsthand in the Municipality of Sta. Praxedes — which brings us to our local context.`
+    ],
+    tip: "When citing authors, don't rush through their names. Say them clearly and confidently — it shows you actually read the literature."
+  },
+  {
+    num: "Slide 3",
+    title: "Introduction — Local Context",
+    dur: "~1.5 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 3</span> In the Municipality of Sta. Praxedes, the scholarship application process is entirely manual.`,
+      `Applicants are required to <span class="point">personally visit the LGU office</span> to obtain application forms and submit physical copies of their requirements — which include a Certificate of Enrollment, a School Identification Card, and a Certificate of Indigency.`,
+      `LGU personnel then <span class="point">manually check document completeness using a paper checklist</span>. If documents are incomplete, they are returned to the applicant or set aside. Once verified, applications are forwarded to the Municipal Mayor for final approval. Results are communicated through social media announcements or notice postings. <span class="pause">PAUSE</span>`,
+      `This leads to four key problems: difficulty tracking application status, risk of lost or misplaced documents, time-consuming verification, and challenges in generating consolidated reports. <span class="warn">⚠ NOTE</span> The panel may already want to ask questions here — acknowledge them if they do, but politely ask to continue and address questions at the end.`
+    ],
+    tip: "Speak from memory here — don't read. You should know this because it's YOUR research setting. Use your hands to enumerate the four problems."
+  },
+  {
+    num: "Slide 4",
+    title: "Research Gap / Problems",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 4</span> These four problems form the basis of our study.`,
+      `First — <span class="point">slow processing</span> due to manual document checking. Second — <span class="point">risk of lost documents</span> because everything is paper-based. Third — <span class="point">no real-time tracking</span> — applicants have no way to monitor their application without visiting the office. And fourth — <span class="point">difficult reporting</span> — consolidating records requires significant manual effort. <span class="pause">PAUSE</span>`,
+      `And based on our review of related literature — no existing system specifically addresses the scholarship management needs of a municipality-level LGU in the Philippine context. <span class="point">This is our research gap,</span> and this is what our study aims to address.`
+    ],
+    tip: "Use your fingers to count — 1, 2, 3, 4. It makes the enumeration clearer and more memorable for the panel."
+  },
+  {
+    num: "Slide 5",
+    title: "Conceptual Framework",
+    dur: "~1.5 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 5</span> Our study is guided by the <span class="point">Input-Process-Output model</span>.`,
+      `On the INPUT side, we have the data and documents needed to initiate a scholarship application — applicant personal information, the application form, and the required documentary submissions such as Certificate of Enrollment, School ID, and Certificate of Indigency.`,
+      `These inputs go through our PROCESS — which includes online registration and login, application submission, digital document uploading, verification by the admin, status updates, and automated notifications.`,
+      `The OUTPUT of our system includes a <span class="point">list of applicants, records of complete and incomplete applications, approved and rejected applicants, notifications, and generated reports</span> for the LGU. <span class="pause">PAUSE</span>`,
+      `This framework guided the design and development of our entire system.`
+    ],
+    tip: "Point to the LEFT column when saying INPUT, CENTER for PROCESS, RIGHT for OUTPUT. Visual association helps the panel follow your explanation."
+  },
+  {
+    num: "Slide 6",
+    title: "Objectives of the Study",
+    dur: "~1.5 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 6</span> Our study has one general objective and four specific objectives.`,
+      `Our <span class="point">general objective</span> is: to design and develop a Web-Based Scholarship Application and Requirements Management System for the Municipality of Sta. Praxedes. <span class="pause">PAUSE</span>`,
+      `Specifically, we aim to: <span class="point">first</span>, determine the current scholarship application process in terms of submission, document verification, and status tracking. <span class="point">Second</span>, identify the problems in terms of processing delays, difficulty managing requirements, and lack of real-time tracking. <span class="point">Third</span>, identify the system requirements. And <span class="point">fourth</span>, develop the proposed system.`,
+      `In essence — objectives one and two describe the current situation, objective three establishes the requirements, and objective four is the development itself.`
+    ],
+    tip: "Memorize the general objective word-for-word. For the specific objectives, it's okay to slightly paraphrase — but don't skip any."
+  },
+  {
+    num: "Slide 7",
+    title: "Scope and Limitation",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 7</span> Let me now discuss the scope and limitation of our study.`,
+      `Our system covers: <span class="point">online registration and login, application submission, digital document uploading, admin verification, real-time status tracking, automated notifications, scholarship program management, and report generation.</span>`,
+      `However, our system does NOT include automated scholarship ranking, financial disbursement, or automated decision-making. <span class="point">Final approval remains under the authority of the Municipal Mayor</span>, who reviews a summary report presented by the admin and communicates the decision back to the system through the scholarship coordinator. <span class="pause">PAUSE</span>`,
+      `The system is also scoped only to the Municipality of Sta. Praxedes.`
+    ],
+    tip: "The Mayor approval point is important — be ready to explain it clearly if the panel asks. Say: 'The Mayor is an external entity. The admin presents the report, Mayor decides, and the admin updates the system.'"
+  },
+  {
+    num: "Slide 8",
+    title: "Review of Related Literature",
+    dur: "~1.5 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 8</span> Our study is grounded on existing literature and related systems.`,
+      `Mendez et al. (2025) found that <span class="point">proper management of documentary requirements is essential</span> for effective scholarship administration. Daluyon and Bilog (2025) noted that traditional systems lack efficiency due to fragmented manual processes. Olipas et al. (2019) established that web-based systems improve transparency in local governance.`,
+      `These and other related studies collectively show that digitalization of scholarship processes is not only feasible — it is necessary. <span class="pause">PAUSE</span>`,
+      `What sets our study apart is our focus on a <span class="point">municipality-level LGU context with integrated requirements management</span> — a gap that none of the existing studies directly address.`
+    ],
+    tip: "Don't read all six study cards on the slide. Summarize the key points and let the slide speak visually. Focus on the Research Gap box at the bottom."
+  },
+  {
+    num: "Slide 9",
+    title: "Research Design (RAD)",
+    dur: "~1.5 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 9</span> For our research design, we adopted the <span class="point">Rapid Application Development or RAD methodology.</span>`,
+      `RAD was chosen because it emphasizes fast development, continuous user involvement, and iterative refinement — which is appropriate for developing a practical information system within a limited timeframe.`,
+      `RAD has four phases. In the <span class="point">Requirements Planning phase</span>, we submitted a request letter and conducted interviews and observations at the LGU office. In the <span class="point">User Design phase</span>, we created wireframes and prototypes and gathered feedback from the scholarship coordinator and student applicants. In the <span class="point">Construction phase</span>, we developed the system using native PHP and MySQL. And in the <span class="point">Cutover phase</span>, we will conduct testing, user acceptance evaluation, and deployment. <span class="pause">PAUSE</span>`
+    ],
+    tip: "Point to each phase box as you describe it. If asked 'Why RAD and not Agile or SDLC?' — answer: RAD is more structured for short timelines and involves users more directly, which fits our project scope."
+  },
+  {
+    num: "Slide 10",
+    title: "Locale of the Study",
+    dur: "~45 seconds",
+    script: [
+      `<span class="action">ACTION: click to Slide 10</span> Our study will be conducted at the <span class="point">Local Government Unit of the Municipality of Sta. Praxedes, Cagayan</span>.`,
+      `This setting was selected due to the growing number of scholarship applicants, the complexity of managing their documentary requirements manually, and the expressed need for a more efficient and secure system for scholarship management. All stages of system development, implementation, and evaluation will be carried out within the municipality.`
+    ],
+    tip: "Keep this slide brief. The panel knows what a locale section is. Don't over-explain."
+  },
+  {
+    num: "Slide 11",
+    title: "AS-IS vs TO-BE Process",
+    dur: "~2 minutes",
+    script: [
+      `<span class="action">ACTION: click to Slide 11</span> This slide illustrates the shift from the current manual process to our proposed digital process.`,
+      `On the left — the <span class="point">AS-IS process</span>. The applicant visits the office, gets a paper form, fills it out manually, submits physical documents, LGU checks manually, forwards to the Mayor, and results are posted on social media. This process is slow, document-heavy, and offers no real-time tracking. <span class="pause">PAUSE</span>`,
+      `On the right — the <span class="point">TO-BE process</span> with our system. The applicant registers online, applies digitally, uploads documents through the system. The admin verifies everything digitally. The admin then presents a summary report to the Mayor — who remains the final approving authority — and inputs the Mayor's decision into the system. The system then automatically notifies the applicant of the result. <span class="pause">PAUSE</span>`,
+      `The key improvements are: <span class="point">no physical visits required, real-time tracking, automated notifications, and centralized digital records.</span>`
+    ],
+    tip: "This is one of the most impactful slides. Take your time. Point to each step as you explain it. If the panel asks about the Mayor — you already have the answer ready: Mayor is external, admin inputs the decision."
+  },
+  {
+    num: "Slide 12",
+    title: "Respondents and Sampling",
+    dur: "~45 seconds",
+    script: [
+      `<span class="action">ACTION: click to Slide 12</span> For our respondents, we will use <span class="point">purposive sampling</span> — selecting individuals directly involved in the scholarship application process.`,
+      `Our respondents include the Municipal Mayor, the Scholarship Coordinator, three to five LGU Personnel, and ten to fifteen student applicants. These individuals represent the key stakeholders who will either use or be affected by the proposed system.`
+    ],
+    tip: "If asked 'Why purposive sampling?' — answer: because we need respondents who are directly involved in the scholarship process, not random individuals."
+  },
+  {
+    num: "Slide 13",
+    title: "Research Instruments",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 13</span> We will use three research instruments.`,
+      `First, an <span class="point">Interview Guide</span> — for structured interviews with the Mayor and Scholarship Coordinator to document the current process and requirements. Second, an <span class="point">Observation Checklist</span> — used during site visits to validate our interview data. And third, a <span class="point">Survey Questionnaire based on ISO/IEC 25010</span> — to evaluate the system in terms of functionality, usability, reliability, security, and performance. <span class="pause">PAUSE</span>`
+    ],
+    tip: "Be ready to explain ISO 25010 if asked. Say: 'It is an international standard for software quality that provides a comprehensive framework for evaluating system characteristics.'"
+  },
+  {
+    num: "Slide 14",
+    title: "Data Gathering Procedures",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 14</span> Our data gathering follows four steps.`,
+      `First, we submitted a <span class="point">permission letter</span> to the Municipal Mayor to conduct the study. Second, we conducted <span class="point">interviews and observations</span> at the LGU office. Third, we performed <span class="point">requirements analysis</span> based on the gathered data to define the system specifications. And fourth, after development, we will conduct <span class="point">system evaluation</span> using the ISO 25010 questionnaire and analyze the results.`
+    ],
+    tip: "This slide is straightforward. Don't over-explain. Keep it to 3-4 sentences total."
+  },
+  {
+    num: "Slide 15",
+    title: "Data Analysis",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 15</span> For data analysis, we will use the following:`,
+      `<span class="point">Frequency and percentage</span> to describe current practices and respondent profiles. <span class="point">Weighted mean and standard deviation</span> to measure the level of acceptability of the system based on ISO 25010. <span class="point">Process modeling</span> through AS-IS and TO-BE swimlane diagrams, Context Diagram, DFD, and ERD to represent system workflows. And <span class="point">descriptive analysis</span> to document requirements from interview and observation data. <span class="pause">PAUSE</span>`
+    ],
+    tip: "If asked 'What statistical tool will you use?' — answer clearly: weighted mean and standard deviation for the ISO 25010 evaluation."
+  },
+  {
+    num: "Slide 16",
+    title: "System Design Overview",
+    dur: "~1 minute",
+    script: [
+      `<span class="action">ACTION: click to Slide 16</span> Finally, let me give you a brief overview of our system design.`,
+      `Our system has six modules: <span class="point">User Management</span> for registration and role-based login, <span class="point">Scholarship Management</span> for creating and managing scholarship programs, <span class="point">Application Management</span> for submitting and reviewing applications, <span class="point">Requirements Management</span> for uploading and verifying documents, <span class="point">Notification Management</span> for automated alerts, and the <span class="point">Reporting Module</span> for generating administrative reports.`,
+      `These modules work together to create a seamless, end-to-end digital scholarship management experience for both applicants and LGU staff.`
+    ],
+    tip: "Point to each module box as you name it. If the panel asks about a specific module in detail — you're ready for that in the Q&A."
+  },
+  {
+    num: "Slide 17",
+    title: "Closing / Thank You",
+    dur: "~30 seconds",
+    script: [
+      `<span class="action">ACTION: click to Slide 17</span> <span class="pause">PAUSE — take a breath, look at the panel</span>`,
+      `That concludes our proposal presentation. To summarize — we are proposing a <span class="point">Web-Based Scholarship Application and Requirements Management System</span> that will digitize and streamline the scholarship process in the Municipality of Sta. Praxedes, addressing the current problems of manual processing, lack of real-time tracking, and inefficient record management.`,
+      `We are confident that this system will <span class="point">significantly improve the efficiency and transparency</span> of scholarship administration in the municipality. <span class="pause">PAUSE</span>`,
+      `We are now open for questions and recommendations from the panel. <span class="say">Thank you, Ma'am / Sir.</span> <span class="action">ACTION: bow slightly, stand ready</span>`
+    ],
+    tip: "After 'Thank you' — stop talking. Don't fill the silence. Let the panel lead. Stand straight, look confident, and wait for their questions. You've prepared well."
+  },
+];
+
+// ── BUILD UI ─────────────────────────────────────────────────────
+const snav = document.getElementById('snav');
+const main = document.getElementById('main');
+
+SLIDES.forEach((slide, i) => {
+  // Nav button
+  const btn = document.createElement('button');
+  btn.className = 'snav-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = `S${i + 1}`;
+  btn.title = slide.title;
+  btn.onclick = () => switchTo(i);
+  snav.appendChild(btn);
+
+  // Block
+  const block = document.createElement('div');
+  block.className = 'slide-block' + (i === 0 ? ' active' : '');
+  block.id = 'sb-' + i;
+
+  const prevBtn = i > 0 ? `<button class="bnav-btn" onclick="switchTo(${i-1})">← Previous</button>` : `<button class="bnav-btn" disabled>← Previous</button>`;
+  const nextBtn = i < SLIDES.length - 1 ? `<button class="bnav-btn primary" onclick="switchTo(${i+1})">Next →</button>` : `<button class="bnav-btn primary" disabled>Next →</button>`;
+
+  block.innerHTML = `
+    <div class="slide-card">
+      <div class="slide-header">
+        <div>
+          <div class="slide-num">${slide.num} of ${SLIDES.length}</div>
+        </div>
+        <div style="flex:1">
+          <div class="slide-title">${slide.title}</div>
+          <div class="slide-dur">⏱ Estimated time: ${slide.dur}</div>
+        </div>
+      </div>
+      <div class="script-body">
+        ${slide.script.map(p => `<p class="script-para">${p}</p>`).join('')}
+        ${slide.tip ? `<div class="tip-box"><strong>💡 Delivery Tip:</strong> ${slide.tip}</div>` : ''}
+      </div>
+    </div>
+    <div class="block-nav">
+      ${prevBtn}
+      <span style="font-size:12px;color:var(--muted)">${i + 1} / ${SLIDES.length}</span>
+      ${nextBtn}
+    </div>
+  `;
+
+  main.appendChild(block);
+});
+
+function switchTo(i) {
+  document.querySelectorAll('.snav-btn').forEach((b, j) => b.classList.toggle('active', j === i));
+  document.querySelectorAll('.slide-block').forEach((b, j) => b.classList.toggle('active', j === i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ── TIMER ────────────────────────────────────────────────────────
+let seconds = 0, interval = null;
+
+function startTimer() {
+  if (interval) return;
+  document.getElementById('startBtn').style.display = 'none';
+  document.getElementById('stopBtn').style.display = 'inline-block';
+  interval = setInterval(() => {
+    seconds++;
+    const m = String(Math.floor(seconds / 60)).padStart(2, '0');
+    const s = String(seconds % 60).padStart(2, '0');
+    document.getElementById('timer').textContent = m + ':' + s;
+    // Color warning at 18 min
+    if (seconds >= 1080) document.getElementById('timer').style.color = '#ff8c84';
+    else if (seconds >= 900) document.getElementById('timer').style.color = '#ffd97a';
+    else document.getElementById('timer').style.color = '#fff';
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(interval); interval = null;
+  document.getElementById('startBtn').style.display = 'inline-block';
+  document.getElementById('stopBtn').style.display = 'none';
+}
+
+function resetTimer() {
+  stopTimer(); seconds = 0;
+  document.getElementById('timer').textContent = '00:00';
+  document.getElementById('timer').style.color = '#fff';
+}
+</script>
+</body>
+</html>
